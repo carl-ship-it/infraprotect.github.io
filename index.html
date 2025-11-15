@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>明希科技 Network Protect 方案計算器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+            background: #f8f9fa;
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: #1a202c;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #1a202c;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            color: #64748b;
+            font-weight: 400;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .calculator {
+            background: white;
+            border-radius: 16px;
+            padding: 50px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 8px 24px rgba(0,0,0,0.06);
+            border: 1px solid #e2e8f0;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .exchange-rate {
+            background: #f8fafc;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .exchange-rate label {
+            font-weight: 600;
+            color: #2d3748;
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .exchange-rate input {
+            padding: 12px 18px;
+            border: 1.5px solid #cbd5e0;
+            border-radius: 8px;
+            font-size: 1.05em;
+            width: 150px;
+            transition: all 0.2s ease;
+            background: white;
+            font-weight: 500;
+            color: #1a202c;
+        }
+
+        .exchange-rate input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .exchange-rate input:hover {
+            border-color: #94a3b8;
+        }
+
+        .base-package {
+            background: #3b82f6;
+            color: white;
+            padding: 35px;
+            border-radius: 12px;
+            margin-bottom: 35px;
+            border: 1px solid #2563eb;
+        }
+
+        .base-package h2 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .base-package-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .base-item {
+            background: rgba(255,255,255,0.15);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.25);
+            transition: all 0.2s ease;
+        }
+        
+        .base-item:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .base-item strong {
+            display: block;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+            font-weight: 600;
+            opacity: 0.95;
+        }
+        
+        .base-item span {
+            font-size: 1.3em;
+            font-weight: 700;
+        }
+
+        .options-section {
+            margin-bottom: 30px;
+        }
+
+        .options-section h3 {
+            font-size: 1.5em;
+            margin-bottom: 25px;
+            color: #1a202c;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .option-group {
+            background: #f8fafc;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s ease;
+        }
+        
+        .option-group:hover {
+            border-color: #cbd5e0;
+        }
+
+        .option-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .option-label {
+            font-weight: 600;
+            color: #555;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .option-label .price {
+            display: block;
+            font-size: 0.9em;
+            color: #888;
+            font-weight: normal;
+            margin-top: 5px;
+        }
+
+        .option-input {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .option-input input[type="number"] {
+            padding: 10px 16px;
+            border: 1.5px solid #cbd5e0;
+            border-radius: 8px;
+            font-size: 1em;
+            width: 130px;
+            transition: all 0.2s ease;
+            background: white;
+            font-weight: 500;
+            color: #1a202c;
+        }
+
+        .option-input input[type="number"]:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .option-input input[type="number"]:hover {
+            border-color: #94a3b8;
+        }
+
+        .port-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            width: 100%;
+        }
+
+        .port-option {
+            width: 100%;
+        }
+
+        .port-option input[type="radio"] {
+            display: none;
+        }
+
+        .port-option label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 25px 20px;
+            min-height: 120px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 600;
+            background: white;
+            color: #475569;
+        }
+
+        .port-option input[type="radio"]:checked + label {
+            background: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+        }
+
+        .port-option label:hover {
+            border-color: #3b82f6;
+            background: #f1f5f9;
+        }
+        
+        .port-option input[type="radio"]:checked + label:hover {
+            background: #2563eb;
+        }
+
+        .summary {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            margin-top: 40px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .summary h3 {
+            font-size: 1.8em;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 700;
+            color: #1a202c;
+        }
+
+        .summary-details {
+            color: #1a202c;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 1em;
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+        }
+
+        .summary-row.total {
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-top: 15px;
+            padding-top: 20px;
+            border-top: 2px solid #e2e8f0;
+            border-bottom: none;
+            color: #1a202c;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 15px;
+            }
+            
+            .calculator {
+                padding: 25px;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .header p {
+                font-size: 1em;
+            }
+            
+            .base-package {
+                padding: 25px;
+            }
+            
+            .base-package h2 {
+                font-size: 1.5em;
+            }
+
+            .option-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .port-selector {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .summary {
+                padding: 25px;
+            }
+            
+            .summary h3 {
+                font-size: 1.6em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛡️ 明希科技 Network Protect 方案計算器</h1>
+            <p>專業的網路保護方案價格計算工具</p>
+        </div>
+
+        <div class="calculator">
+            <!-- 匯率設定 -->
+            <div class="exchange-rate">
+                <label for="exchangeRate">💱 美元兌台幣匯率：</label>
+                <input type="number" id="exchangeRate" value="31.5" step="0.1" min="1">
+                <span style="color: #888;">（可自行調整）</span>
+            </div>
+
+            <!-- 基礎套餐 -->
+            <div class="base-package">
+                <h2>📦 基礎套餐 - $2,000 USD /月</h2>
+                <div class="base-package-details">
+                    <div class="base-item">
+                        <strong>Clean 帶寬</strong>
+                        <span>50 Mbps</span>
+                    </div>
+                    <div class="base-item">
+                        <strong>Prefix</strong>
+                        <span>1 個</span>
+                    </div>
+                    <div class="base-item">
+                        <strong>BGP</strong>
+                        <span>1 個</span>
+                    </div>
+                    <div class="base-item">
+                        <strong>Port</strong>
+                        <span>10G</span>
+                    </div>
+                </div>
+                <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.3);">
+                    <strong>⚡ 一次性設定費：NT$ 8,000</strong><br>
+                    <span style="margin-top: 8px; display: block; font-size: 0.95em;">✉️ 含 5×8 標準 Email 技術支持</span>
+                </div>
+            </div>
+
+            <!-- 額外選項 -->
+            <div class="options-section">
+                <h3>⚙️ 額外配置選項</h3>
+
+                <!-- 客服支援選項 -->
+                <div class="option-group">
+                    <div class="option-row" style="flex-direction: column; align-items: flex-start;">
+                        <div class="option-label" style="margin-bottom: 15px;">
+                            客服支援方案
+                            <span class="price">（影響基礎套餐價格）</span>
+                        </div>
+                        <div class="port-selector">
+                            <div class="port-option">
+                                <input type="radio" id="support_none" name="support" value="0.8">
+                                <label for="support_none">
+                                    <div style="font-size: 1.2em; font-weight: 700; margin-bottom: 5px;">🚫 無客服</div>
+                                    <small style="font-size: 0.9em;">純自助服務<br>基礎套餐 8 折</small>
+                                </label>
+                            </div>
+                            <div class="port-option">
+                                <input type="radio" id="support_standard" name="support" value="1" checked>
+                                <label for="support_standard">
+                                    <div style="font-size: 1.2em; font-weight: 700; margin-bottom: 5px;">✉️ 標準支援</div>
+                                    <small style="font-size: 0.9em;">5×8 Email 技術支持<br>標準價格</small>
+                                </label>
+                            </div>
+                            <div class="port-option">
+                                <input type="radio" id="support_premium" name="support" value="1.3">
+                                <label for="support_premium">
+                                    <div style="font-size: 1.2em; font-weight: 700; margin-bottom: 5px;">💬 進階支援</div>
+                                    <small style="font-size: 0.9em;">7×16 IM 即時客服<br>基礎套餐 1.3 倍</small>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <div class="option-row">
+                        <div class="option-label">
+                            額外 Clean 帶寬（Mbps）
+                            <span class="price">💰 累進計價：1-100M ($10/M)、101-200M ($8/M)、201-500M ($7/M)、501-1000M ($6/M)</span>
+                        </div>
+                        <div class="option-input">
+                            <input type="number" id="bandwidth" value="0" min="0" max="1000" step="1">
+                            <span>Mbps</span>
+                        </div>
+                    </div>
+                    <div id="bandwidthBreakdown" style="margin-top: 10px; font-size: 0.9em; color: #666;"></div>
+                </div>
+
+                <div class="option-group">
+                    <div class="option-row">
+                        <div class="option-label">
+                            額外 Prefix
+                            <span class="price">💰 $250 USD / 個</span>
+                        </div>
+                        <div class="option-input">
+                            <input type="number" id="prefix" value="0" min="0" step="1">
+                            <span>個</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <div class="option-row">
+                        <div class="option-label">
+                            額外 BGP
+                            <span class="price">💰 $100 USD / 個</span>
+                        </div>
+                        <div class="option-input">
+                            <input type="number" id="bgp" value="0" min="0" step="1">
+                            <span>個</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <div class="option-row" style="flex-direction: column; align-items: flex-start;">
+                        <div class="option-label" style="margin-bottom: 15px;">
+                            Port 升級選項
+                            <span class="price">（基礎套餐已含 10G Port，升級為一次性費用）</span>
+                        </div>
+                        <div class="port-selector">
+                            <div class="port-option">
+                                <input type="radio" id="port10g" name="port" value="0" checked>
+                                <label for="port10g">
+                                    <div style="font-size: 1.2em; font-weight: 700; margin-bottom: 5px;">10G Port</div>
+                                    <small style="font-size: 0.9em;">已含在基礎套餐</small>
+                                </label>
+                            </div>
+                            <div class="port-option">
+                                <input type="radio" id="port25g" name="port" value="300">
+                                <label for="port25g">
+                                    <div style="font-size: 1.2em; font-weight: 700; margin-bottom: 5px;">25G Port</div>
+                                    <small style="font-size: 0.9em;">一次性 $300 USD</small>
+                                </label>
+                            </div>
+                            <div class="port-option">
+                                <input type="radio" id="port100g" name="port" value="500">
+                                <label for="port100g">
+                                    <div style="font-size: 1.2em; font-weight: 700; margin-bottom: 5px;">100G Port</div>
+                                    <small style="font-size: 0.9em;">一次性 $500 USD</small>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 價格總結 -->
+            <div class="summary">
+                <h3>💵 價格總結</h3>
+                <div class="summary-details">
+                    <div style="background: #f8fafc; padding: 20px; border-radius: 10px; margin-bottom: 20px; border: 1px solid #e2e8f0;">
+                        <div style="font-size: 1.1em; font-weight: bold; margin-bottom: 10px; color: #1a202c;">🔄 每月費用</div>
+                        <div class="summary-row">
+                            <span>基礎套餐（標準）</span>
+                            <span id="baseStandardPrice">NT$ 63,000</span>
+                        </div>
+                        <div class="summary-row" id="supportAdjustmentRow" style="display: none;">
+                            <span id="supportAdjustmentLabel">客服支援調整</span>
+                            <span id="supportAdjustmentPrice">NT$ 0</span>
+                        </div>
+                        <div class="summary-row" style="border-top: 1px solid rgba(255,255,255,0.3); padding-top: 8px; margin-top: 8px;">
+                            <span>基礎套餐小計</span>
+                            <span id="basePrice">NT$ 63,000</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>額外帶寬費用</span>
+                            <span id="bandwidthPrice">NT$ 0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>額外 Prefix 費用</span>
+                            <span id="prefixPrice">NT$ 0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>額外 BGP 費用</span>
+                            <span id="bgpPrice">NT$ 0</span>
+                        </div>
+                        <div class="summary-row" style="border-top: 2px solid #cbd5e0; margin-top: 10px; padding-top: 10px; font-weight: bold;">
+                            <span>每月小計（未稅）</span>
+                            <span id="monthlyTotal">NT$ 63,000</span>
+                        </div>
+                    </div>
+                    
+                    <div style="background: #f8fafc; padding: 20px; border-radius: 10px; margin-bottom: 20px; border: 1px solid #e2e8f0;">
+                        <div style="font-size: 1.1em; font-weight: bold; margin-bottom: 10px; color: #1a202c;">⚡ 一次性費用</div>
+                        <div class="summary-row">
+                            <span>設定費</span>
+                            <span id="setupFee">NT$ 8,000</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Port 升級費用</span>
+                            <span id="portPrice">NT$ 0</span>
+                        </div>
+                        <div class="summary-row" style="border-top: 2px solid #cbd5e0; margin-top: 10px; padding-top: 10px; font-weight: bold;">
+                            <span>一次性小計（未稅）</span>
+                            <span id="onetimeTotal">NT$ 8,000</span>
+                        </div>
+                    </div>
+                    
+                    <div style="background: #eff6ff; padding: 25px; border-radius: 10px; border: 2px solid #3b82f6;">
+                        <div class="summary-row" style="font-size: 1.2em; border-bottom: none; color: #1e40af;">
+                            <span>首月總計（未稅）</span>
+                            <span id="totalPriceBeforeTax">NT$ 68,000</span>
+                        </div>
+                        <div class="summary-row" style="font-size: 1em; color: #64748b; border-bottom: none;">
+                            <span>營業稅 (5%)</span>
+                            <span id="taxAmount">NT$ 3,400</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>首月總計（含稅）</span>
+                            <span id="totalPriceWithTax">NT$ 71,400</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Cloudflare 建議提示 -->
+                    <div id="cloudflareNotice" style="display: none; background: #fef3c7; color: #92400e; padding: 20px; border-radius: 10px; margin-top: 20px; text-align: center; font-weight: bold; font-size: 1.1em; border: 2px solid #fbbf24;">
+                        <div style="font-size: 1.3em; margin-bottom: 10px;">⚠️ 預算提醒</div>
+                        <div>總金額超過 NT$ 250,000</div>
+                        <div style="margin-top: 10px; font-size: 1.2em; color: #1e40af;">🌐 建議您直接找 Cloudflare</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 價格配置
+        const PRICES = {
+            BASE_USD: 2000, // USD/月
+            SETUP_FEE: 8000, // 台幣（一次性）
+            PREFIX: 250, // USD/月
+            BGP: 100, // USD/月
+            PORT_25G: 300, // USD（一次性）
+            PORT_100G: 500 // USD（一次性）
+        };
+
+        // 帶寬累進定價（根據總量決定單價）
+        const BANDWIDTH_TIERS = [
+            { max: 100, price: 10, label: '1-100M' },        // 1-100M: $10/Mbps
+            { max: 200, price: 8, label: '101-200M' },       // 101-200M: $8/Mbps
+            { max: 500, price: 7, label: '201-500M' },       // 201-500M: $7/Mbps
+            { max: 1000, price: 6, label: '501-1000M' }      // 501-1000M: $6/Mbps
+        ];
+
+        // 獲取元素
+        const exchangeRateInput = document.getElementById('exchangeRate');
+        const bandwidthInput = document.getElementById('bandwidth');
+        const prefixInput = document.getElementById('prefix');
+        const bgpInput = document.getElementById('bgp');
+        const portInputs = document.querySelectorAll('input[name="port"]');
+        const supportInputs = document.querySelectorAll('input[name="support"]');
+        const bandwidthBreakdown = document.getElementById('bandwidthBreakdown');
+
+        // 格式化數字為台幣格式
+        function formatTWD(amount) {
+            return 'NT$ ' + Math.round(amount).toLocaleString('zh-TW');
+        }
+
+        // 計算帶寬累進費用（根據總量決定單價）
+        function calculateBandwidthCost(bandwidth) {
+            if (bandwidth <= 0) {
+                return { totalCostUSD: 0, pricePerMbps: 0, tier: '' };
+            }
+
+            // 找出適用的價格區間
+            let pricePerMbps = 10; // 預設最高價
+            let tier = '';
+
+            for (let t of BANDWIDTH_TIERS) {
+                if (bandwidth <= t.max) {
+                    pricePerMbps = t.price;
+                    tier = t.label;
+                    break;
+                }
+            }
+
+            const totalCostUSD = bandwidth * pricePerMbps;
+
+            return { totalCostUSD, pricePerMbps, tier };
+        }
+
+        // 計算總價
+        function calculateTotal() {
+            const exchangeRate = parseFloat(exchangeRateInput.value) || 31.5;
+            const bandwidth = parseInt(bandwidthInput.value) || 0;
+            const prefix = parseInt(prefixInput.value) || 0;
+            const bgp = parseInt(bgpInput.value) || 0;
+            
+            let portUpgrade = 0;
+            portInputs.forEach(input => {
+                if (input.checked) {
+                    portUpgrade = parseFloat(input.value);
+                }
+            });
+            
+            // 取得客服支援倍率
+            let supportMultiplier = 1;
+            supportInputs.forEach(input => {
+                if (input.checked) {
+                    supportMultiplier = parseFloat(input.value);
+                }
+            });
+
+            // 計算帶寬費用（累進計價）
+            const bandwidthResult = calculateBandwidthCost(bandwidth);
+            const bandwidthCostTWD = bandwidthResult.totalCostUSD * exchangeRate;
+
+            // 顯示帶寬計價明細
+            if (bandwidth > 0) {
+                let breakdownHTML = `<strong>計價區間：${bandwidthResult.tier}</strong><br>`;
+                breakdownHTML += `${bandwidth}M × $${bandwidthResult.pricePerMbps} = <strong>$${bandwidthResult.totalCostUSD} USD</strong>`;
+                bandwidthBreakdown.innerHTML = breakdownHTML;
+            } else {
+                bandwidthBreakdown.innerHTML = '';
+            }
+
+            // 計算每月費用（轉換為台幣）
+            const baseStandardCost = PRICES.BASE_USD * exchangeRate; // 標準價格
+            const baseCost = PRICES.BASE_USD * supportMultiplier * exchangeRate; // 實際價格
+            const supportAdjustment = baseCost - baseStandardCost; // 客服調整金額
+            
+            const prefixCost = prefix * PRICES.PREFIX * exchangeRate;
+            const bgpCost = bgp * PRICES.BGP * exchangeRate;
+            const monthlyTotal = baseCost + bandwidthCostTWD + prefixCost + bgpCost;
+
+            // 計算一次性費用（轉換為台幣）
+            const portCost = portUpgrade * exchangeRate;
+            const onetimeTotal = PRICES.SETUP_FEE + portCost;
+
+            // 首月總計（未稅）
+            const totalBeforeTax = monthlyTotal + onetimeTotal;
+            
+            // 營業稅 (5%)
+            const taxAmount = totalBeforeTax * 0.05;
+            
+            // 首月總計（含稅）
+            const totalWithTax = totalBeforeTax + taxAmount;
+
+            // 更新顯示
+            document.getElementById('baseStandardPrice').textContent = formatTWD(baseStandardCost);
+            
+            // 客服支援調整顯示
+            const supportAdjustmentRow = document.getElementById('supportAdjustmentRow');
+            const supportAdjustmentLabel = document.getElementById('supportAdjustmentLabel');
+            const supportAdjustmentPrice = document.getElementById('supportAdjustmentPrice');
+            
+            if (supportMultiplier !== 1) {
+                supportAdjustmentRow.style.display = 'flex';
+                if (supportMultiplier < 1) {
+                    supportAdjustmentLabel.textContent = '無客服折扣 (-20%)';
+                    supportAdjustmentPrice.textContent = formatTWD(supportAdjustment);
+                    supportAdjustmentPrice.style.color = '#10b981'; // 綠色表示折扣
+                } else {
+                    supportAdjustmentLabel.textContent = '進階客服加價 (+30%)';
+                    supportAdjustmentPrice.textContent = '+' + formatTWD(Math.abs(supportAdjustment));
+                    supportAdjustmentPrice.style.color = '#f59e0b'; // 橙色表示加價
+                }
+            } else {
+                supportAdjustmentRow.style.display = 'none';
+            }
+            
+            document.getElementById('basePrice').textContent = formatTWD(baseCost);
+            document.getElementById('bandwidthPrice').textContent = formatTWD(bandwidthCostTWD);
+            document.getElementById('prefixPrice').textContent = formatTWD(prefixCost);
+            document.getElementById('bgpPrice').textContent = formatTWD(bgpCost);
+            document.getElementById('monthlyTotal').textContent = formatTWD(monthlyTotal);
+            
+            document.getElementById('setupFee').textContent = formatTWD(PRICES.SETUP_FEE);
+            document.getElementById('portPrice').textContent = formatTWD(portCost);
+            document.getElementById('onetimeTotal').textContent = formatTWD(onetimeTotal);
+            
+            document.getElementById('totalPriceBeforeTax').textContent = formatTWD(totalBeforeTax);
+            document.getElementById('taxAmount').textContent = formatTWD(taxAmount);
+            document.getElementById('totalPriceWithTax').textContent = formatTWD(totalWithTax);
+            
+            // 檢查是否超過 25 萬，顯示 Cloudflare 建議
+            const cloudflareNotice = document.getElementById('cloudflareNotice');
+            if (totalWithTax > 250000) {
+                cloudflareNotice.style.display = 'block';
+            } else {
+                cloudflareNotice.style.display = 'none';
+            }
+        }
+
+        // 綁定事件監聽器
+        exchangeRateInput.addEventListener('input', calculateTotal);
+        bandwidthInput.addEventListener('input', calculateTotal);
+        prefixInput.addEventListener('input', calculateTotal);
+        bgpInput.addEventListener('input', calculateTotal);
+        portInputs.forEach(input => {
+            input.addEventListener('change', calculateTotal);
+        });
+        supportInputs.forEach(input => {
+            input.addEventListener('change', calculateTotal);
+        });
+
+        // 初始計算
+        calculateTotal();
+    </script>
+</body>
+</html>
+
